@@ -48,7 +48,7 @@ export const site = {
   about: {
     lead: "I didn't start in tech. I studied psychology for two years, then switched to Computer Science in 2024 because I wanted to build things instead of reading about them.",
     paragraphs: [
-      "Since then I've done a placement with Ara Solutions, a web agency, and kept working with them on client projects, most recently a dealership site built from scratch. On my own I've launched two catalogue sites for small businesses and restyled a property compliance product as a freelance job. I care about how a site looks as much as how it works, so I usually do the brand and the front end together.",
+      "Since then I've done a placement with Ara Solutions, a web agency, and kept working with them on client projects, most recently a dealership site built from scratch. On my own I've launched two catalogue sites for small businesses, and through Ara Solutions I restyled a property compliance product and am now taking it to launch. I care about how a site looks as much as how it works, so I usually do the brand and the front end together.",
       "Outside client work I build things for myself, most recently a native Mac app that runs my whole day. I graduate in summer 2027 and I'm looking for a graduate role in web development, in the UK or abroad.",
     ],
     howIWork: {
@@ -116,44 +116,59 @@ export const projects: Project[] = [
     title: "SupportComply",
     when: "Oct 2026 to now",
     summary:
-      "A compliance product for landlords and property managers. Freelance. Started as a front-end restyle; I'm now the developer taking it from a working prototype to a launched product: design, build, staging, payments, backups and the release itself.",
+      "A compliance product for landlords and property managers, through Ara Solutions. Started as a front-end restyle; I'm now the developer taking it from a working prototype to a launched product: design, build, staging, payments, backups and the release itself.",
     stack: "Next.js, Supabase (Postgres, auth, edge functions), Stripe subscriptions, Vercel, Cloudflare R2, Resend, Twilio, Sentry, UptimeRobot, Figma",
     live: null,
-    liveNote: "Launching soon",
-    image: { src: "/work/supportcomply-desktop.jpg", alt: "SupportComply new homepage: dark green page, headline See what is due across every property, and an overview panel showing properties, records due soon and overdue", width: 2936, height: 1835 }, // TODO Salvia: replace with a real screenshot of the launch front end
+    liveNote: "Releasing 30 Nov 2026",
+    image: { src: "/work/supportcomply-desktop.jpg", alt: "SupportComply staging homepage: dark page, headline See what is due across every property, and a dot map of the UK", width: 1226, height: 894 }, // TODO Salvia: swap for the live front end once the release changes are in
     caseStudy: {
-      lead: "SupportComply keeps property records, evidence and day-to-day work in one place for landlords and property managers in England. I joined to restyle it and stayed to launch it.",
-      client: "SupportComply",
-      year: "2026",
+      lead: "SupportComply keeps property records, evidence and day-to-day work in one place for landlords and property managers in England. I joined to restyle it and stayed to launch it. My work, with Ara Solutions reviewing it.",
+      client: "SupportComply, through Ara Solutions",
+      year: "Oct to Nov 2026",
       role: "Design, front end, launch engineering",
       stackShort: "Next.js, Supabase, Stripe, Vercel",
       brief:
-        "The product existed and worked, but it looked template-made and it had only ever run as one live environment with no way to test changes safely, no payments, no sign-up, no backups and no monitoring. The owner wanted it to look designed, then wanted it ready for paying customers by a fixed date in November. The job became: restyle it without breaking it, then build everything a real product needs around it and run the release.",
+        "The product existed and worked, but it looked template-made and it had only ever run as one live environment: no way to test changes safely, no payments, no sign-up, no backups and no monitoring. The owner wanted it to look designed, then wanted it ready for paying customers by a fixed date. The job became: restyle it without breaking it, then build everything a real product needs around it and run the release.",
       whatIDid: [
-        "Restyle first, as a reskin: read every page and listed what could not change, built a standalone mockup of the new look and got it approved, then applied it as a single CSS-only pull request on the client's repository with no changes to logic or backend.",
-        "Wrote a launch plan the owner and I could both follow: every step with a check to tick, a separate list of what I needed from him and when, and a day-by-day schedule. Kept it current as things slipped.",
-        "Designed every launch screen in Figma at phone and desktop width from a shared design system, exported each one before building it, and ran a five-second test on the new homepage.",
-        "Set up a proper staging environment so nothing is tested against live: a separate database project, preview deployments on their own branch, and a rule that live only changes on release day.",
-        "Built self sign-up with a bot check, Stripe subscriptions with four plans and a 30-day card-up-front trial, transactional email, and the tenant-facing screens.",
-        "Put the operations in place a product needs on day one: off-site file backups, a backup-and-restore practice run, error tracking, uptime monitoring, a scheduled data-deletion job, and a release sheet listing every setting live needs by name, never by value.",
-        "Ran a tester programme ahead of launch and set the go/no-go with the owner, then the release.",
+        "Week one, the restyle. Read every page and listed what could not change (IDs, data attributes, field names, routes), wrote a one-page design system, built the new look as a standalone mockup, got it approved, then applied it as a single CSS-only pull request with no changes to logic or backend.",
+        "Wrote the launch plan the owner and I both worked from: every task with a why, a before-you-start list, numbered steps, what it must do, tests, and a box to tick. A separate list of what only the owner could do and by when, and a day-by-day schedule I kept current as dates moved.",
+        "Designed every launch screen in Figma at 390 and 1440 from the design system, exported each one before building it, and ran a five-second test on the new homepage with people who had never seen it.",
+        "Set up staging so nothing is tested against live: a separate Supabase project, preview deployments on their own launch branch, a staging workspace marked so it can never be mistaken for a customer, and a rule that live only changes on release day.",
+        "Built sign-in and self sign-up with a bot check and a switch to close sign-ups if the legal pages were late. Built the plans page and the trial flow.",
+        "Built payments end to end: four Stripe subscription plans with a 30-day card-up-front trial, a script that creates the products and prices the same way in test and live, the webhook that keeps the app in step with Stripe, and the read-only state a workspace drops into when a trial expires or a payment fails. Tested every path with Stripe's clock before it touched a real card.",
+        "Put the day-one operations in place: Resend email, Twilio, off-site backups to Cloudflare R2 with a restore practised on staging, Sentry, UptimeRobot, a scheduled deletion job, and a release sheet that names every setting live needs without ever holding a value.",
+        "Ran a tester programme on staging ahead of release, set the go/no-go with the owner, and took the release.",
       ],
-      outcome: "Launching to customers now, after about six weeks from restyle to release. The link goes here the day it's live.", // TODO Salvia: add the URL and the date it went live
+      outcome: "Releasing on 30 November 2026, about seven weeks from first restyle to launch, with a tester programme running into December. The live link goes here on the day.", // TODO Salvia: add the URL once it is live
     },
     sections: [
       {
-        heading: "What it will be at launch",
+        heading: "Where it started",
+        body: [
+          "SupportComply came to me through Ara Solutions as a restyle. The product worked but looked generated: three identical cards in a row, a gradient hero, pill badges over every heading, shadows on everything. The constraint was that nothing about how it behaved could change. I treated that as the brief, not a limit: read first, write a design system, mock up every page outside the app, get a yes, then change only CSS.",
+          "That restyle went in as one pull request, roughly a thousand lines added and seven hundred removed, and the behaviour stayed identical. It is the process I now use on everything, and the reason the owner asked me to stay on for the launch.",
+        ],
+      },
+      {
+        heading: "From prototype to product",
+        body: [
+          "Launching meant building everything around the product that a prototype does not have. I split it into parts and wrote each one up before building it: site basics (sign-in, self sign-up, the plans page, the trial), payments (Stripe plans, webhook, read-only and expired workspaces), operations (email, backups, restore, monitoring, deletion), then the release itself with a day-by-day schedule and a go/no-go.",
+          "Each part had a fallback agreed in advance for the things only the owner could do: if the terms were late, launch with sign-ups closed; if the plan limits were undecided, every plan gets every page. Most of the hard part wasn't code. It was keeping a non-technical owner moving on company registration, legal pages, payment verification and developer accounts while I built around the gaps.",
+        ],
+      },
+      {
+        heading: "What it is at launch",
         body: [
           "A landlord or property manager signs up, picks a plan and starts a 30-day trial with a card on file. Inside, their properties, documents and evidence live in one workspace, with day-to-day operations and checklists on the higher plans. Tenants get their own screens. Billing runs through Stripe; email through Resend; files are backed up off-site; errors and downtime are watched automatically.",
-          "Four plans from Basic to Max, priced per portfolio, UK customers only. Early testers get full access before launch and a discount after it.",
+          "Four plans from Basic to Max, priced per portfolio, UK customers only. Early testers get full access before release and a discount after it.",
         ],
       },
       {
         heading: "How I worked",
         body: [
-          "Everything mocked up and approved before it was built, the same as the restyle. Every build task went through the same routine in Claude Code: plan, test-first implementation, code review, build fix, plus a security review for anything touching sign-in, payments, permissions, files or personal data.",
-          "Rules I set for myself and kept: secrets never go into Git, a chat or a screenshot; live is never restored from a backup by hand; nothing deploys to live except on release day. Reading from live for a schema pull is fine; writing to it is not.",
-          "Most of the hard part wasn't code. It was keeping a non-technical owner moving on the things only he could do (company registration, terms and privacy policy, payment provider verification, a developer account) while I built around the gaps, with a fallback decided in advance for each one: if the terms were late, launch with sign-ups closed; if the page-per-plan answer was late, every plan gets every page.",
+          "Everything mocked up and approved before it was built, the same as the restyle. Every build task went through the same routine: plan, test-first implementation, code review, build fix, plus a security review for anything touching sign-in, payments, permissions, files or personal data. Ara Solutions reviewed the work and I took their feedback into each round.",
+          "Rules I set and kept: secrets never go into Git, a chat or a screenshot; test and live are never confused, so every key, dashboard and workspace is marked which one it is; live is never restored from a backup by hand; nothing deploys to live except on release day. Reading from live for a schema pull is fine; writing to it is not.",
+          "The thing I would do again first is the plan. Writing each task down with its own test and done-when box meant I could stop at the end of a day and pick up the next morning without losing the thread, and the owner could see exactly what was waiting on him.",
         ],
       },
     ],
