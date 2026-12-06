@@ -41,22 +41,22 @@ export const site = {
   hero: {
     first: "Salvia",
     last: "Varghese",
-    lead: "Web developer and designer. I build websites for real businesses, from the brand and the design to the code and the launch. Final year of Computer Science at Keele, based in Staffordshire.",
+    lead: "Web developer and designer. I build websites for real businesses, from the brand through to the launch. Final year of Computer Science at Keele, based in Staffordshire.",
     photo: null as { src: string; alt: string } | null, // set to { src: "/photo.jpg", alt: "Salvia Varghese" } when there is one
   },
 
   about: {
-    lead: "I didn't start in tech. I studied psychology for two years, then switched to Computer Science in 2024 because I wanted to build things instead of reading about them.",
+    lead: "I studied psychology for two years, then switched to Computer Science in 2024 because I wanted to build things.",
     paragraphs: [
-      "Since then I've done a placement with Ara Solutions, a web agency, and kept working with them on client projects, most recently a dealership site built from scratch. On my own I've launched two catalogue sites for small businesses, and through Ara Solutions I restyled a property compliance product and am now taking it to launch. I care about how a site looks as much as how it works, so I usually do the brand and the front end together.",
+      "Since then I've done a placement with Ara Solutions, a web agency, and kept working with them on client projects, most recently a dealership site built from scratch. On my own I've launched two catalogue sites for small businesses, and through Ara Solutions I restyled a property compliance product and took it through to launch. I care about how a site looks as much as how it works, so I usually do the brand and the front end together.",
       "Outside client work I build things for myself, most recently a native Mac app that runs my whole day. I graduate in summer 2027 and I'm looking for a graduate role in web development, in the UK or abroad.",
     ],
     howIWork: {
       heading: "How I work",
       paragraphs: [
         "Design first, then code. Before I touch a codebase I build a standalone mockup of the new look, in plain HTML and CSS, and get it approved. Only then do I apply it. On a live product that means the restyle is presentation only: same pages, same wording, same features, and nothing in the logic, data or backend changes.",
-        "Every project gets a short design system before the first page: colour tokens, two fonts with a type scale, a spacing scale, one radius, one easing. Every page is held to it. That is what stops a site drifting into a different look on every screen.",
-        "I check the work at phone and laptop widths before I call it done, and I keep a list of what a real site needs that the brief forgot: favicon, 404, link previews, a correct copyright year.",
+        "Every project gets a short design system before the first page: colour tokens, two fonts with a type scale, a spacing scale, one radius, one easing. Every page is held to it, so the site keeps one look from the first screen to the last.",
+        "I check the work at phone and laptop widths before I call it done, and I keep a list of the things briefs forget: favicon, 404 page, link previews, the right copyright year.",
       ],
     },
     facts: [
@@ -99,13 +99,13 @@ export const projects: Project[] = [
       role: "Design, build, launch",
       stackShort: "Next.js, Payload, Neon, Vercel",
       brief:
-        "A used-car dealership that needed a real website, not a listings page on someone else's platform. The owner had to be able to add a car, change a price or mark one as sold from their phone, without a developer in the loop. The site also had to look like a showroom: the client wanted an animated front end that felt premium, not a template.",
+        "A used-car dealership that had been listing cars on other people's platforms and wanted a site of its own. The owner had to be able to add a car, change a price or mark one as sold from their phone, without a developer in the loop. The site also had to look like a showroom, so the client asked for an animated front end.",
       whatIDid: [
-        "Chose the stack for the owner, not for me: Next.js for the front end and Payload CMS for the admin panel, because Payload runs inside the same app with no monthly fee and gives the owner a proper editing screen for vehicles, enquiries and page content.",
+        "Chose Next.js for the front end and Payload CMS for the admin panel, because Payload runs inside the same app with no monthly fee and gives the owner a proper editing screen for vehicles, enquiries and page content.",
         "Built the vehicle listing and detail pages from the CMS, with images in Vercel Blob storage and a Neon PostgreSQL database behind it.",
         "Wired the enquiry form to Resend so leads arrive as email, which meant verifying the dealership's sending domain.",
         "Prototyped the animated front end separately first, then took a hybrid approach: kept the pages already wired to Payload exactly as they were and added the animation layer on top, so a design change could never break the data.",
-        "Wrote the site copy to the client's exact wording rather than my own.",
+        "Wrote the site copy in the client's own wording.",
         "Ran a pre-launch audit and worked through the blockers: a database schema mismatch in Neon, creating the Blob store, environment variables for production, and the Resend domain verification.",
       ],
       outcome: "Launching soon. The owner manages stock from the admin panel; the front end is animated without touching the backend. The live link will be added at launch.", // TODO Salvia: update at launch
@@ -116,13 +116,13 @@ export const projects: Project[] = [
     title: "SupportComply",
     when: "Oct 2026 to now",
     summary:
-      "A compliance product for landlords and property managers, through Ara Solutions. Started as a front-end restyle; I'm now the developer taking it from a working prototype to a launched product: design, build, staging, payments, backups and the release itself.",
+      "A compliance product for landlords and property managers, through Ara Solutions. Started as a front-end restyle; I ended up taking it from a working prototype to a launched product, from the Figma screens through to payments, backups and release day. Live since 30 November 2026.",
     stack: "Next.js, Supabase (Postgres, auth, edge functions), Stripe subscriptions, Vercel, Cloudflare R2, Resend, Twilio, Sentry, UptimeRobot, Figma",
-    live: null,
-    liveNote: "Releasing 30 Nov 2026",
-    image: { src: "/work/supportcomply-desktop.jpg", alt: "SupportComply staging homepage: dark page, headline See what is due across every property, and a dot map of the UK", width: 1226, height: 894 }, // TODO Salvia: swap for the live front end once the release changes are in
+    live: "https://supportcomply.co.uk",
+    image: { src: "/work/supportcomply-desktop.jpg", alt: "SupportComply homepage: dark page, headline See what is due across every property, and a dot map of the UK", width: 1600, height: 1000 },
+    phones: [{ src: "/work/supportcomply-phone.jpg", alt: "SupportComply homepage on a phone", width: 390, height: 844 }],
     caseStudy: {
-      lead: "SupportComply keeps property records, evidence and day-to-day work in one place for landlords and property managers in England. I joined to restyle it and stayed to launch it. My work, with Ara Solutions reviewing it.",
+      lead: "SupportComply keeps property records, evidence and day-to-day work in one place for landlords and property managers in England. I joined to restyle it and stayed to launch it. Live since 30 November 2026. My work, with Ara Solutions reviewing it.",
       client: "SupportComply, through Ara Solutions",
       year: "Oct to Nov 2026",
       role: "Design, front end, launch engineering",
@@ -130,22 +130,22 @@ export const projects: Project[] = [
       brief:
         "The product existed and worked, but it looked template-made and it had only ever run as one live environment: no way to test changes safely, no payments, no sign-up, no backups and no monitoring. The owner wanted it to look designed, then wanted it ready for paying customers by a fixed date. The job became: restyle it without breaking it, then build everything a real product needs around it and run the release.",
       whatIDid: [
-        "Week one, the restyle. Read every page and listed what could not change (IDs, data attributes, field names, routes), wrote a one-page design system, built the new look as a standalone mockup, got it approved, then applied it as a single CSS-only pull request with no changes to logic or backend.",
-        "Wrote the launch plan the owner and I both worked from: every task with a why, a before-you-start list, numbered steps, what it must do, tests, and a box to tick. A separate list of what only the owner could do and by when, and a day-by-day schedule I kept current as dates moved.",
+        "The first week was the restyle. Read every page and listed what could not change (IDs, data attributes, field names, routes), wrote a one-page design system, built the new look as a standalone mockup, got it approved, then applied it as a single CSS-only pull request with no changes to logic or backend.",
+        "Wrote the launch plan the owner and I both worked from. Every task had a reason, a before-you-start list, numbered steps, what it must do, tests and a box to tick. Alongside it, a list of what only the owner could do and by when, and a day-by-day schedule I kept current as dates moved.",
         "Designed every launch screen in Figma at 390 and 1440 from the design system, exported each one before building it, and ran a five-second test on the new homepage with people who had never seen it.",
         "Set up staging so nothing is tested against live: a separate Supabase project, preview deployments on their own launch branch, a staging workspace marked so it can never be mistaken for a customer, and a rule that live only changes on release day.",
         "Built sign-in and self sign-up with a bot check and a switch to close sign-ups if the legal pages were late. Built the plans page and the trial flow.",
         "Built payments end to end: four Stripe subscription plans with a 30-day card-up-front trial, a script that creates the products and prices the same way in test and live, the webhook that keeps the app in step with Stripe, and the read-only state a workspace drops into when a trial expires or a payment fails. Tested every path with Stripe's clock before it touched a real card.",
         "Put the day-one operations in place: Resend email, Twilio, off-site backups to Cloudflare R2 with a restore practised on staging, Sentry, UptimeRobot, a scheduled deletion job, and a release sheet that names every setting live needs without ever holding a value.",
-        "Ran a tester programme on staging ahead of release, set the go/no-go with the owner, and took the release.",
+        "Ran a tester programme on staging ahead of release, set the go/no-go with the owner, and ran the release on 30 November 2026: live schema and settings applied from the release sheet, the test payment checked, monitoring confirmed, sign-ups opened.",
       ],
-      outcome: "Releasing on 30 November 2026, about seven weeks from first restyle to launch, with a tester programme running into December. The live link goes here on the day.", // TODO Salvia: add the URL once it is live
+      outcome: "Live at supportcomply.co.uk since 30 November 2026, about seven weeks from first restyle to launch, with the tester programme running into December and the owner able to sign up paying customers from day one."
     },
     sections: [
       {
         heading: "Where it started",
         body: [
-          "SupportComply came to me through Ara Solutions as a restyle. The product worked but looked generated: three identical cards in a row, a gradient hero, pill badges over every heading, shadows on everything. The constraint was that nothing about how it behaved could change. I treated that as the brief, not a limit: read first, write a design system, mock up every page outside the app, get a yes, then change only CSS.",
+          "SupportComply came to me through Ara Solutions as a restyle. The product worked but looked generated: three identical cards in a row, a gradient hero, pill badges over every heading, shadows on everything. The constraint was that nothing about how it behaved could change. So I read the code first, wrote a design system, mocked up every page outside the app, got a yes, then changed only CSS.",
           "That restyle went in as one pull request, roughly a thousand lines added and seven hundred removed, and the behaviour stayed identical. It is the process I now use on everything, and the reason the owner asked me to stay on for the launch.",
         ],
       },
@@ -153,11 +153,11 @@ export const projects: Project[] = [
         heading: "From prototype to product",
         body: [
           "Launching meant building everything around the product that a prototype does not have. I split it into parts and wrote each one up before building it: site basics (sign-in, self sign-up, the plans page, the trial), payments (Stripe plans, webhook, read-only and expired workspaces), operations (email, backups, restore, monitoring, deletion), then the release itself with a day-by-day schedule and a go/no-go.",
-          "Each part had a fallback agreed in advance for the things only the owner could do: if the terms were late, launch with sign-ups closed; if the plan limits were undecided, every plan gets every page. Most of the hard part wasn't code. It was keeping a non-technical owner moving on company registration, legal pages, payment verification and developer accounts while I built around the gaps.",
+          "Each part had a fallback agreed in advance for the things only the owner could do: if the terms were late, launch with sign-ups closed; if the plan limits were undecided, every plan gets every page. The hardest part was keeping a non-technical owner moving on company registration, legal pages, payment verification and developer accounts while I built around the gaps.",
         ],
       },
       {
-        heading: "What it is at launch",
+        heading: "What it is now",
         body: [
           "A landlord or property manager signs up, picks a plan and starts a 30-day trial with a card on file. Inside, their properties, documents and evidence live in one workspace, with day-to-day operations and checklists on the higher plans. Tenants get their own screens. Billing runs through Stripe; email through Resend; files are backed up off-site; errors and downtime are watched automatically.",
           "Four plans from Basic to Max, priced per portfolio, UK customers only. Early testers get full access before release and a discount after it.",
@@ -166,9 +166,9 @@ export const projects: Project[] = [
       {
         heading: "How I worked",
         body: [
-          "Everything mocked up and approved before it was built, the same as the restyle. Every build task went through the same routine: plan, test-first implementation, code review, build fix, plus a security review for anything touching sign-in, payments, permissions, files or personal data. Ara Solutions reviewed the work and I took their feedback into each round.",
+          "Everything was mocked up and approved before it was built, the same as the restyle. Every build task went through the same routine: plan, test-first implementation, code review, build fix, plus a security review for anything touching sign-in, payments, permissions, files or personal data. Ara Solutions reviewed the work and I took their feedback into each round.",
           "Rules I set and kept: secrets never go into Git, a chat or a screenshot; test and live are never confused, so every key, dashboard and workspace is marked which one it is; live is never restored from a backup by hand; nothing deploys to live except on release day. Reading from live for a schema pull is fine; writing to it is not.",
-          "The thing I would do again first is the plan. Writing each task down with its own test and done-when box meant I could stop at the end of a day and pick up the next morning without losing the thread, and the owner could see exactly what was waiting on him.",
+          "If I did it again I would start with the plan again. Writing each task down with its own test and done-when box meant I could stop at the end of a day and pick up the next morning without losing the thread, and the owner could see exactly what was waiting on him.",
         ],
       },
     ],
@@ -224,7 +224,7 @@ export const projects: Project[] = [
       brief:
         "Aabhara sells necklaces, earrings and sets for the Onam season, mostly through Instagram and WhatsApp. They had a 17 MB PDF catalogue and needed one link that gets a customer from a shared message to the catalogue and to ordering on a phone, fast.",
       whatIDid: [
-        "Reused the one-page structure that worked for Nilara and gave it Aabhara's own identity: a cream page, gold logo, serif headline, deep plum buttons. Same bones, nothing shared visually.",
+        "Reused the one-page structure from Nilara and gave it Aabhara's own identity: a cream page, gold logo, serif headline, deep plum buttons. The two sites share code and nothing visible.",
         "Put the catalogue cover on the page itself so the first screen shows the product, with two actions: view the catalogue, or download the PDF with its size stated so nobody is surprised on mobile data.",
         "Open Graph tags so the link previews with the right image and title on WhatsApp and Instagram.",
         "Deployed on Vercel, connected the custom domain, set up DNS and SSL, and made changes from the client's feedback after launch.",
@@ -249,9 +249,9 @@ export const projects: Project[] = [
       role: "Brand identity, front end",
       stackShort: "Next.js, Tailwind, shadcn/ui",
       brief:
-        "A kitchen and bathroom renovation company in Peterborough with good work and no brand: no logo, no consistent look, and nowhere to send homeowners. They needed an identity and a site whose one job is to get a homeowner to book a free consultation. This was my first project with Ara Solutions, so I was learning the agency's way of working as I went.",
+        "A kitchen and bathroom renovation company in Peterborough with good work and no brand: no logo, no consistent look, nowhere to send homeowners. They needed an identity and a site whose one job is to get a homeowner to book a free consultation. This was my first project with Ara Solutions, so I was learning the agency's way of working as I went.",
       whatIDid: [
-        "Designed the brand from scratch, starting with the logo, then the typography, colour palette and a short set of brand guidelines so the look holds everywhere, not just on the site.",
+        "Designed the brand from scratch: the logo first, then the typography, colour palette and a short set of brand guidelines so the look holds on vans and quotes as well as the site.",
         "Planned the site map, the lead form and the SEO strategy before building anything.",
         "Built the front end in Next.js with Tailwind CSS and shadcn/ui, from briefs with feedback at regular check-ins.",
         "Took what I learned on this build straight into GlowGuide, which I built in the same placement from the next brief.",
@@ -289,19 +289,19 @@ export const funProjects: Project[] = [
       { src: "/work/trunkberry-grew.jpg", alt: "Trunkberry focus log panel showing a tree for each folder, fruit eaten, counters of tasks done, and the four fruit sizes a stopwatch session can earn", width: 1460, height: 1109, caption: "What you grew: one tree per folder, fruit for finished sessions, and what a session earns." },
     ],
     caseStudy: {
-      lead: "A native Mac app that keeps everything I need in one place, straightforward enough to actually open every day. Built for me first; the plan is to publish it.",
+      lead: "A native Mac app that keeps everything I need in one place and is simple enough that I open it every day. Built for me first; the plan is to publish it.",
       client: "Own project",
       year: "2026",
       role: "Design, pixel art, build",
       stackShort: "Swift, SwiftUI, Xcode",
       brief:
-        "I had my to-dos in one app, deadlines in another, grades in a spreadsheet, my cycle in a third app and money nowhere. Nothing stuck. I wanted one window with all of it, in a look I'd want to look at, and a reason to come back each day that wasn't guilt. I also wanted the personal parts, my cycle and my money, kept on my own machine rather than in someone else's app. So: a retro pixel app, pink, with a baby elephant who gets fed when I finish things.",
+        "I had my to-dos in one app, deadlines in another, grades in a spreadsheet, my cycle in a third app and money nowhere. Nothing stuck. I wanted one window with all of it, in a look I liked, and a reward for coming back each day. I also wanted the personal parts, my cycle and my money, kept on my own machine rather than in someone else's app. So: a retro pixel app, pink, with a baby elephant who gets fed when I finish things.",
       whatIDid: [
         "Designed the whole thing as pixel art first: a sunset forest for the dashboard, a palette of pinks and creams, a pixel typeface, chunky bordered panels, and no sound. The elephant is called Berry by default and can be renamed.",
         "Built it as a native Mac app in Swift and SwiftUI with Xcode, using Claude Code alongside, with keyboard shortcuts for every section (⌘1 to ⌘5).",
         "Wrote the reward loop: finish a task or a focus session and the elephant eats a fruit; each folder (University, Work, Home, Selfcare, General) has its own fruit and its own tree that grows with time spent on it. A streak counts the days you show up.",
-        "Built five sections that each do one job properly: Dashboard, Uni, Cycle, Focus log and Finance. Every section is described below.",
-        "Drew and animated the elephant and the trees. They move, but they're not where I want them yet; it's the part I keep coming back to.",
+        "Built five sections, each with one job: Dashboard, Uni, Cycle, Focus log and Finance. Each is described below.",
+        "Drew and animated the elephant and the trees. They move, but they aren't where I want them yet, and I keep going back to them.",
       ],
       outcome: "Running on my Mac and used every day since mid-November. Next: finish the animations, then an iPhone version that syncs, then the App Store.",
     },
@@ -331,7 +331,7 @@ export const funProjects: Project[] = [
         heading: "Cycle",
         body: [
           "I built this section for two reasons. Period-tracking apps have been caught sharing users' data with advertisers, and I didn't want mine anywhere but my own Mac. And every app I'd used assumed a textbook 28-day cycle, which mine is nothing like, so their predictions were always wrong.",
-          "So the estimates here come from my own history: the app averages the last six cycles and predicts the next period, ovulation and the fertile window from that, not from a fixed number. Because long cycles vary more, it also shows the honest version: the full range ovulation could actually fall in, not just a single date.",
+          "The estimates here come from my own history: the app averages the last six cycles and predicts the next period, ovulation and the fertile window from that. Because long cycles vary more, it also shows the full range of days ovulation could fall in, as well as the single most likely date.",
           "The screen shows days since the last period, the current cycle day and phase, the estimates, and every past cycle with its length, average, shortest and longest. A calendar lets you tap a day to log or remove a period day, add a heart, or log a positive LH test. A fixed banner says what it is and isn't: estimates from dates are not reliable enough for contraception or to confirm ovulation.",
         ],
       },
@@ -345,18 +345,18 @@ export const funProjects: Project[] = [
       {
         heading: "What's next",
         body: [
-          "I keep a running list of ideas and bugs for Trunkberry and build from it in order. One rule runs through all of it: nothing in the app is allowed to make you feel bad. Missed routines reset quietly, a stopped timer gets no streak credit and no comment, and Berry's mood never depends on a number.",
-          "The big change is a flower garden instead of fruit trees. Each finished task or focus session grows one flower, with a different flower for each folder, so a busy folder gets more flowers rather than a bigger tree and a quiet one still looks lovely. Salvia is the signature flower. Flowers get faces that go from bud to full bloom, and a later update lets you arrange the garden yourself. Still to decide: what Berry eats once the fruit trees go.",
-          "Sections to add: a daily selfcare box on the dashboard for routines that reset themselves each morning (skincare, oil pulling) so they never clutter the to-do list; a locked journal for mood and small notes through the day, sharing the Finance lock, with a mood calendar to read alongside the cycle; a money-owed-to-you tracker inside Finance; and a wishlist with prices and links, manual target prices first, with Berry mentioning sale seasons in passing rather than the app scraping shops.",
+          "I keep a running list of ideas and bugs for Trunkberry and build from it in order. One rule covers all of it: nothing in the app is allowed to make you feel bad. Missed routines reset quietly, a stopped timer gets no streak credit and no comment, and Berry's mood never depends on a number.",
+          "The big change is a flower garden instead of fruit trees. Each finished task or focus session grows one flower, with a different flower for each folder, so a busy folder fills up with flowers and a quiet one still looks nice. Salvia is the signature flower. Flowers get faces that go from bud to full bloom, and a later update lets you arrange the garden yourself. Still to decide: what Berry eats once the fruit trees go.",
+          "Sections to add: a daily selfcare box on the dashboard for routines that reset themselves each morning (skincare, oil pulling) so they never clutter the to-do list; a locked journal for mood and small notes through the day, sharing the Finance lock, with a mood calendar to read alongside the cycle; a money-owed-to-you tracker inside Finance; and a wishlist with prices and links, manual target prices first, with Berry mentioning sale seasons in passing. The app won't scrape shops.",
           "Smaller ones: custom folders with a colour picked from a full colour wheel; adding or editing a focus session after the fact for the times I forget to press start; Berry mentioning things in passing instead of popping up; and a run of layout fixes so the forest panel never overlaps at narrow window sizes.",
-          "For a public version: sections you switch on individually, so the app suits different lives without getting crowded, and possibly an opt-in calorie tracker built around logging consistently rather than hitting a total. Then iPhone sync, and the App Store.",
+          "For a public version: sections you switch on individually, so the app suits different lives without getting crowded, and possibly an opt-in calorie tracker that rewards logging every day instead of hitting a total. Then iPhone sync, and the App Store.",
         ],
       },
       {
         heading: "What was hard",
         body: [
           "The animations. The elephant and the trees move, and pixel animation at this size is unforgiving: a frame that's one pixel off reads as a glitch. They're good enough to ship to myself, not good enough to publish, so that's the current work.",
-          "The other hard part was restraint. It's easy to keep adding sections. Every one of the five earns its place by doing one thing I actually check daily.",
+          "The other hard part was restraint. It's easy to keep adding sections. Each of the five does one thing I check daily, and anything that didn't pass that test got cut.",
         ],
       },
     ],
@@ -366,7 +366,7 @@ export const funProjects: Project[] = [
     title: "GlowGuide",
     when: "2026, in development",
     summary:
-      "Skincare recommendation app for complete beginners. Six questions, two minutes, no account; it works out your skin type and builds a five-step routine. Started as a placement brief, now being rebuilt as my own product. Early mockup shown; the rebuild is still at the start.",
+      "Skincare recommendation app for complete beginners. Six questions, two minutes, no account; it works out your skin type and builds a five-step routine. Started as a placement brief, now being rebuilt as my own product. The image is an early mockup; the rebuild has just started.",
     stack: "Next.js, Tailwind CSS, shadcn/ui, Zod, Payload CMS, Neon Postgres",
     live: null,
     liveNote: "In development",
@@ -378,13 +378,13 @@ export const funProjects: Project[] = [
       role: "Design, build",
       stackShort: "Next.js, Payload, Neon, Zod",
       brief:
-        "The placement brief was a Next.js site with a CMS and a database. Instead of a generic form I used it to start a product of my own: GlowGuide, for people who don't know how to look after their skin. A short quiz builds a skin profile and recommends a routine. No brand ties, no selfie, any age.",
+        "The placement brief was a Next.js site with a CMS and a database. I used it to start a product of my own: GlowGuide, for people who don't know how to look after their skin. A short quiz builds a skin profile and recommends a routine. No brand ties, no selfie, any age.",
       whatIDid: [
         "Built and deployed the first version: Next.js with shadcn/ui, Tailwind CSS and Zod form validation, Payload CMS for the product data and a Neon PostgreSQL database, on Vercel.",
         "Worked through the deployment and configuration problems to get it live, which is where most of the placement learning was.",
-        "Now rebuilding it properly, mockup first: rule-based recommendation logic in code rather than guesswork, a researched product database, a five-step routine built from Korean skincare that's priced in pounds and sold in the UK, double cleansing built in, and dermatologist-backed information behind each step. Written for complete beginners, whatever their age.",
+        "Now rebuilding it, mockup first: rule-based recommendation logic in code, a researched product database, a five-step routine built from Korean skincare that's priced in pounds and sold in the UK, double cleansing built in, and dermatologist-backed information behind each step. Written for complete beginners, whatever their age.",
       ],
-      outcome: "In development. The image above is the current mockup; the rebuild is at an early stage and there is no public link yet.",
+      outcome: "In development. The image above is the current mockup. There is no public link yet.",
     },
   },
 ];

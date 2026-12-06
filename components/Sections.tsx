@@ -25,9 +25,15 @@ function Frame({ p }: { p: Project }) {
       </div>
     );
   }
+  const phone = p.phones?.[0];
   return (
-    <div className="frame">
+    <div className={phone ? "frame combo" : "frame"}>
       <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(min-width: 1024px) 70vw, 100vw" />
+      {phone && (
+        <div className="phone-over">
+          <Image src={phone.src} alt={phone.alt} width={phone.width} height={phone.height} sizes="(min-width: 1024px) 16vw, 28vw" />
+        </div>
+      )}
     </div>
   );
 }

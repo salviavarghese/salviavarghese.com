@@ -9,7 +9,7 @@ const sites = [
   ["nilara-desktop", "https://nilara.online"],
   ["aabhara-desktop", "https://aabhara.shop"],
   ["smarttouch-desktop", "https://smart-touch.uk"],
-  ["supportcomply-desktop", "https://suportcomply-git-launch-hbasharat3-7912.vercel.app"], // staging; switch back to https://supportcomply.co.uk once the release is live
+  ["supportcomply-desktop", "https://supportcomply.co.uk"],
   ["glowguide-desktop", "https://glowguide-next-blue.vercel.app"],
   // ["njmotors-desktop", "http://localhost:3001"],   // uncomment and set the port when NJ Motors is running locally
 ];
@@ -17,6 +17,8 @@ const phones = [
   ["nilara-phone", "https://nilara.online"],
   ["aabhara-phone", "https://aabhara.shop"],
   ["smarttouch-phone", "https://smart-touch.uk"],
+  ["supportcomply-phone", "https://supportcomply.co.uk"],
+  // ["njmotors-phone", "http://localhost:3001"],   // same port as the NJ Motors line above
 ];
 
 const only = process.argv[2];
