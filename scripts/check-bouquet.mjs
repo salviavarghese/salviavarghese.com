@@ -170,6 +170,8 @@ async function reducedMotionAndKeyboard(label, viewport) {
   const page = await ctx.newPage();
   await page.goto(`${base}/bouquet`, { waitUntil: "networkidle" });
   await page.waitForSelector("#stage");
+  const hintShown = await page.evaluate(() => document.getElementById("hint").classList.contains("show"));
+  check(`[${label}] reduced motion: hint has the show class on load`, hintShown);
   const { snap, diff } = await installSnap(page);
   await snap("r0");
   await sleep(600);
