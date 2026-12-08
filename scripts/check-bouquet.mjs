@@ -96,7 +96,11 @@ async function inBrowser(label, viewport, mobile) {
 
   await page.goto(`${base}/bouquet`, { waitUntil: "networkidle" });
   await page.waitForSelector("#stage");
-  await sleep(300);
+  // The opening animation runs for about 1.4s, and the page adds "show" to #hint once it is over.
+  // Wait for that before looking at the bouquet: mid-opening, flowers are still appearing, so the
+  // spin and press checks would be measuring the opening. (Dragging early also cancels the hint.)
+  await page.waitForSelector("#hint.show", { timeout: 8000 });
+  await sleep(450); // the hint fades in over 400ms
   await page.screenshot({ path: join(outDir, `bouquet-${label}-on-load.png`) });
   // The sky (twinkling stars, drifting hearts) keeps moving while the bouquet is held still, so a
   // whole-canvas hash can't tell "bouquet turned" from "sky twinkled". Count changed pixels instead:
@@ -143,7 +147,7 @@ async function inBrowser(label, viewport, mobile) {
   check(`[${label}] pressing stops the spin`, still < STILL, `${still} pixels changed in 300ms (sky twinkle only)`);
   const dragged = await diff("held1", "moved");
   check(`[${label}] dragging turns the bouquet`, dragged > TURNED, `${dragged} pixels changed`);
-  const hintHidden = await page.evaluate(() => document.getElementById("hint").classList.contains("gone"));
+  const hintHidden = await page.evaluate(() => !document.getElementById("hint").classList.contains("show"));
   check(`[${label}] hint hides after a drag`, hintHidden);
 
   // layout
