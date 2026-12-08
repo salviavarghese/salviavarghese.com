@@ -1,18 +1,21 @@
 // Checks the standalone /bouquet page against a running site, then saves screenshots.
 // Run from the site folder, with the site already running:
 //   npm run build && npm start        (in one terminal)
-//   node scripts/check-bouquet.mjs                      (http://localhost:3000, bouquet.html from ~/Downloads)
-//   node scripts/check-bouquet.mjs http://localhost:3000 /path/to/bouquet.html /path/to/bouquet-og.png /path/for/screenshots
+//   node scripts/check-bouquet.mjs                      (http://localhost:3000, compared with public/bouquet.html and public/bouquet-og.png)
+//   node scripts/check-bouquet.mjs https://www.salviavarghese.com     (same checks against production)
+//   node scripts/check-bouquet.mjs <base-url> [html-file] [og-file] [screenshots-folder]
 // Exits with a non-zero code if any check fails.
 
 import { chromium } from "playwright";
 import { readFileSync, mkdirSync } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
-const htmlSrc = process.argv[3] || join(homedir(), "Downloads", "bouquet.html");
-const ogSrc = process.argv[4] || join(homedir(), "Downloads", "bouquet-og.png");
+const htmlSrc = process.argv[3] || join(repo, "public", "bouquet.html");
+const ogSrc = process.argv[4] || join(repo, "public", "bouquet-og.png");
 const outDir = process.argv[5] || "bouquet-shots";
 mkdirSync(outDir, { recursive: true });
 
@@ -29,15 +32,31 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const body = Buffer.from(await res.arrayBuffer());
   check("/bouquet returns 200", res.status === 200, `status ${res.status}`);
   check("/bouquet is text/html", /^text\/html/.test(res.headers.get("content-type") || ""), res.headers.get("content-type"));
-  check("/bouquet is byte-identical to bouquet.html", body.equals(readFileSync(htmlSrc)), `${body.length} bytes served`);
+  check("/bouquet is byte-identical to the repo file public/bouquet.html", body.equals(readFileSync(htmlSrc)), `${body.length} bytes served`);
   const text = body.toString("utf8");
   check("/bouquet has no site layout or Next scripts", !text.includes("_next/") && !text.includes("Skip to content"));
+
+  // canonical, og:url and og:image must point at www, because the bare domain redirects there
+  const tag = (re) => (text.match(re) || [])[1] || "";
+  const canonical = tag(/<link rel="canonical" href="([^"]*)"/);
+  const ogUrl = tag(/<meta property="og:url" content="([^"]*)"/);
+  const ogImage = tag(/<meta property="og:image" content="([^"]*)"/);
+  check("canonical is https://www.salviavarghese.com/bouquet", canonical === "https://www.salviavarghese.com/bouquet", canonical);
+  check("og:url is https://www.salviavarghese.com/bouquet", ogUrl === "https://www.salviavarghese.com/bouquet", ogUrl);
+  check("og:image is https://www.salviavarghese.com/bouquet-og.png", ogImage === "https://www.salviavarghese.com/bouquet-og.png", ogImage);
+  // fetch the og:image exactly as the page states it: it must load directly, with no redirect
+  if (new URL(ogImage).origin === new URL(base).origin) {
+    const img = await fetch(ogImage, { redirect: "manual" });
+    check("og:image URL loads directly (200, image/png, no redirect)", img.status === 200 && img.headers.get("content-type") === "image/png", `status ${img.status}, ${img.headers.get("content-type")}`);
+  } else {
+    console.log(`SKIP  og:image URL fetch (page says ${new URL(ogImage).origin}, testing ${new URL(base).origin})`);
+  }
 }
 {
   const res = await fetch(`${base}/bouquet-og.png`, { redirect: "manual" });
   const body = Buffer.from(await res.arrayBuffer());
   check("/bouquet-og.png returns 200 as image/png", res.status === 200 && res.headers.get("content-type") === "image/png", `status ${res.status}, ${res.headers.get("content-type")}`);
-  check("/bouquet-og.png is byte-identical to bouquet-og.png", body.equals(readFileSync(ogSrc)));
+  check("/bouquet-og.png is byte-identical to the repo file public/bouquet-og.png", body.equals(readFileSync(ogSrc)));
 }
 {
   const res = await fetch(`${base}/bouquet.html`, { redirect: "manual" });
