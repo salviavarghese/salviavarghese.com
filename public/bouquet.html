@@ -401,7 +401,7 @@ function render(angle,tilt,clock,introT){
 
 /* ------------------------------------------------------------------ motion and input */
 const rest=reduce?0:SPIN;
-let angle=0.6, tiltRaw=TILT_START, vel=rest, clock=0, introT=reduce?scene.introEnd:0, last=0;
+let angle=0.6, tiltRaw=TILT_START, vel=rest, clock=0, introT=reduce?scene.introEnd+180:0, last=0;
 let dragging=false, lastX=0, lastY=0, lastMove=0, dirty=true, needsLayout=true, touched=false;
 
 // past the tilt limits the bouquet resists instead of stopping dead, then settles back on release
